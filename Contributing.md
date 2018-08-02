@@ -1,7 +1,7 @@
 # Contributing
 
 ## Adding a Statistical Thermodynamic Model
-The overall goal is to create a framework that allows models to be added quickly and easily. For this page, we will be using the Harmonic Thermo model (located in `Thermochemistry.models.statmech.harmonicthermo`) as an example. The only requirement for a class is to have the methods: get_CpoR, get_HoRT, get_SoR, and get_GoRT. `Ts` must be an argument and represents the temperature(s) in K. The initialization of the HarmonicThermo class is as follows:
+The overall goal is to create a framework that allows models to be added quickly and easily. For this page, we will be using the Harmonic Thermo model (located in `PyMuTT.models.statmech.harmonicthermo`) as an example. The only requirement for a class is to have the methods: get_CpoR, get_HoRT, get_SoR, and get_GoRT. `Ts` must be an argument and represents the temperature(s) in K. The initialization of the HarmonicThermo class is as follows:
 
 ```python
 from ase import thermochemistry
@@ -14,7 +14,7 @@ def __init__(self, vib_energies, potentialenergy=0.0):
 Objects made from this class hold an [`ase.thermochemistry.harmonicthermo`](https://wiki.fysik.dtu.dk/ase/ase/thermochemistry/thermochemistry.html#ase.thermochemistry.HarmonicThermo) object and uses it to calculate the enthalpy and entropy. In this case, `calc_HoRT` calls the `get_internal_energy` method in the ASE object.
 
 ```python
-from Thermochemistry import constants as c
+from PyMuTT import constants as c
 
 def get_HoRT(self, Ts, verbose = False):
 	"""
@@ -46,7 +46,7 @@ def get_HoRT(self, Ts, verbose = False):
 However, ASE's HarmonicThermo object does not have a method to calculate heat capacity so we have have to implement it ourselves.
 
 ```python
-from Thermochemistry.models.statmech.heat_capacity import get_CvoR_vib
+from PyMuTT.models.statmech.heat_capacity import get_CvoR_vib
 
 def get_CpoR(self, Ts):
 	"""
@@ -67,14 +67,14 @@ def get_CpoR(self, Ts):
 ___
 
 ## Adding an Empirical Model
-The empirical models are a child class of the `BaseThermo` class (located in `Themochemistry.models.empirical.BaseThermo`). First, we will discuss the `BaseThermo` class. Second, we will show the `Nasa` class (located in `Thermochemistry.models.empirical.nasa.Nasa`) that builds on it.
+The empirical models are a child class of the `BaseThermo` class (located in `Themochemistry.models.empirical.BaseThermo`). First, we will discuss the `BaseThermo` class. Second, we will show the `Nasa` class (located in `PyMuTT.models.empirical.nasa.Nasa`) that builds on it.
 
 ### BaseThermo
 `BaseThermo` has several attributes that will be applicable to many thermodynamic problems. The initialization is shown below:
 
 ```python
 import inspect
-from Thermochemistry import _pass_expected_arguments
+from PyMuTT import _pass_expected_arguments
 
 class BaseThermo:
 	"""
@@ -97,7 +97,7 @@ class BaseThermo:
 				'H': 4,
 				'O': 1,
 			}
-		thermo_model - Thermochemistry.thermo_model class or custom class
+		thermo_model - PyMuTT.thermo_model class or custom class
 			Class should have the following methods:
 				get_CpoR
 				get_HoRT
@@ -134,7 +134,7 @@ Since the `Nasa` class is a child of the `BaseThermo` class, it has all the attr
 class Nasa(BaseThermo):
 	"""
 	Stores the information for an individual nasa specie
-	Inherits from Thermochemistry.models.empirical.BaseThermo
+	Inherits from PyMuTT.models.empirical.BaseThermo
 
 	The thermodynamic properties are calculated using the following form:
 	Cp/R = a[0] + a[1]*T + a[2]*T^2 + a[3]*T^3+a[4]*T^4
