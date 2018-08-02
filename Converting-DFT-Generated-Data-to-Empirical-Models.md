@@ -1,11 +1,11 @@
 # Outline to convert DFT-generated data to empirical models
-*Sample code here can be found in [Thermochemistry.examples.VASP_to_thermdat.example1](https://github.com/VlachosGroup/Thermochemistry/tree/master/examples/VASP_to_thermdat/example1)*
+*Sample code here can be found in [PyMuTT.examples.VASP_to_thermdat.example1](https://github.com/VlachosGroup/PyMuTT/tree/master/examples/VASP_to_thermdat/example1)*
 
-![Flowchart of DFT data to empirical](https://github.com/VlachosGroup/Thermochemistry/blob/master/docs/flowchart_dft_to_empirical.png)
+![Flowchart of DFT data to empirical](https://github.com/VlachosGroup/PyMuTT/blob/master/docs/flowchart_dft_to_empirical.png)
 
 1. **(Optional) Read the Reference data.** Reference data is needed to adjust DFT enthalpies to real-world enthalpies. It is typical to use gas-phase molecules since experimental data is readily available. The number of references should be greater than or equal to the number of elements. 
 
-For this example, our references are specified in the Excel file, [`references.xlsx`](https://github.com/VlachosGroup/Thermochemistry/blob/master/examples/VASP_to_thermdat/example1/references.xlsx). The file contains all the data we need for referencing, including:
+For this example, our references are specified in the Excel file, [`references.xlsx`](https://github.com/VlachosGroup/PyMuTT/blob/master/examples/VASP_to_thermdat/example1/references.xlsx). The file contains all the data we need for referencing, including:
    * `name` (identify the molecule being described)
    * `elements~x` (number of element x in the formula unit)
    * `thermo_model` (statistical thermodynamic model to use. In this case, we use IdealGas)
@@ -22,9 +22,9 @@ For this example, our references are specified in the Excel file, [`references.x
 
 ```python
 from pprint import pprint
-from Thermochemistry.io_.excel import read_excel
-from Thermochemistry.models.empirical import BaseThermo
-from Thermochemistry.models.empirical.references import References
+from PyMuTT.io_.excel import read_excel
+from PyMuTT.models.empirical import BaseThermo
+from PyMuTT.models.empirical.references import References
 
 refs_path = './references.xlsx'
 refs_input = read_excel(io=refs_path)
@@ -46,7 +46,7 @@ The printout shown by `pprint(refs_input)` is shown here:
   'potentialenergy': -6.7598,
   'spin': 0,
   'symmetrynumber': 2,
-  'thermo_model': <class 'Thermochemistry.models.statmech.idealgasthermo.IdealGasThermo'>,
+  'thermo_model': <class 'PyMuTT.models.statmech.idealgasthermo.IdealGasThermo'>,
   'vib_energies': [0.5338981843116086]},
  {'HoRT_ref': -97.60604333597571,
   'T_ref': 298,
@@ -58,13 +58,13 @@ The printout shown by `pprint(refs_input)` is shown here:
   'potentialenergy': -14.2209,
   'spin': 0,
   'symmetrynumber': 2,
-  'thermo_model': <class 'Thermochemistry.models.statmech.idealgasthermo.IdealGasThermo'>,
+  'thermo_model': <class 'PyMuTT.models.statmech.idealgasthermo.IdealGasThermo'>,
   'vib_energies': [0.47429336414391626,
                    0.460014128927786,
                    0.19619656143825398]}]
 ```
 
-2. **(Optional) Calculate offset between reference DFT data and experimental data.** This is done automatically be the References object using the `References.calc_offset()`. The offset is calculated for each element. Therefore, the element composition should be specified in the Excel file. [Read the referencing page if you're interested on how referencing is done](https://github.com/VlachosGroup/Thermochemistry/wiki/Referencing).
+2. **(Optional) Calculate offset between reference DFT data and experimental data.** This is done automatically be the References object using the `References.calc_offset()`. The offset is calculated for each element. Therefore, the element composition should be specified in the Excel file. [Read the referencing page if you're interested on how referencing is done](https://github.com/VlachosGroup/PyMuTT/wiki/Referencing).
 
 3. **Read the DFT-generated data for the interested species.** This is similar to Step 1 but the `T_ref` and `HoRT_ref` fields are not required. Also, the statistical thermodynamic model may require different inputs. For example, `geometry` is not required for the `HarmonicThermo` model.
 
@@ -87,7 +87,7 @@ Similarly to step 1, the printout of `pprint(species_input)` is shown below. Not
   'potentialenergy': -14.2209,
   'spin': 0.0,
   'symmetrynumber': 2.0,
-  'thermo_model': <class 'Thermochemistry.models.statmech.idealgasthermo.IdealGasThermo'>,
+  'thermo_model': <class 'PyMuTT.models.statmech.idealgasthermo.IdealGasThermo'>,
   'vib_energies': [0.47429336414391626,
                    0.460014128927786,
                    0.19619656143825398]},
@@ -99,7 +99,7 @@ Similarly to step 1, the printout of `pprint(species_input)` is shown below. Not
   'potentialenergy': -6.7598,
   'spin': 0.0,
   'symmetrynumber': 2.0,
-  'thermo_model': <class 'Thermochemistry.models.statmech.idealgasthermo.IdealGasThermo'>,
+  'thermo_model': <class 'PyMuTT.models.statmech.idealgasthermo.IdealGasThermo'>,
   'vib_energies': [0.5338981843116086]},
  {'atoms': Atoms(symbols='O2', pbc=True, cell=[20.0, 20.0, 20.0]),
   'elements': {'H': 0, 'O': 2, 'Pt': 0},
@@ -109,13 +109,13 @@ Similarly to step 1, the printout of `pprint(species_input)` is shown below. Not
   'potentialenergy': -9.86,
   'spin': 1.0,
   'symmetrynumber': 2.0,
-  'thermo_model': <class 'Thermochemistry.models.statmech.idealgasthermo.IdealGasThermo'>,
+  'thermo_model': <class 'PyMuTT.models.statmech.idealgasthermo.IdealGasThermo'>,
   'vib_energies': [0.2733851552365915]},
  {'elements': {'H': 0, 'O': 1, 'Pt': 1},
   'name': 'MO(S)',
   'phase': 'S',
   'potentialenergy': 0.0,
-  'thermo_model': <class 'Thermochemistry.models.statmech.harmonicthermo.HarmonicThermo'>,
+  'thermo_model': <class 'PyMuTT.models.statmech.harmonicthermo.HarmonicThermo'>,
   'vib_energies': [0.07025434894614345,
                    0.06873635809621279,
                    0.034434367577936324]},
@@ -123,7 +123,7 @@ Similarly to step 1, the printout of `pprint(species_input)` is shown below. Not
   'name': 'MO(B)',
   'phase': 'S',
   'potentialenergy': 0.0,
-  'thermo_model': <class 'Thermochemistry.models.statmech.harmonicthermo.HarmonicThermo'>,
+  'thermo_model': <class 'PyMuTT.models.statmech.harmonicthermo.HarmonicThermo'>,
   'vib_energies': [0.07025434894614345,
                    0.06873635809621279,
                    0.034434367577936324]},
@@ -131,13 +131,13 @@ Similarly to step 1, the printout of `pprint(species_input)` is shown below. Not
   'name': 'V-MO(S)',
   'phase': 'S',
   'potentialenergy': 7.0,
-  'thermo_model': <class 'Thermochemistry.models.statmech.harmonicthermo.HarmonicThermo'>,
+  'thermo_model': <class 'PyMuTT.models.statmech.harmonicthermo.HarmonicThermo'>,
   'vib_energies': []},
  {'elements': {'H': 0, 'O': 1, 'Pt': 1},
   'name': 'MO_bulk(S)',
   'phase': 'S',
   'potentialenergy': 0.0,
-  'thermo_model': <class 'Thermochemistry.models.statmech.harmonicthermo.HarmonicThermo'>,
+  'thermo_model': <class 'PyMuTT.models.statmech.harmonicthermo.HarmonicThermo'>,
   'vib_energies': [0.07025434894614345,
                    0.06873635809621279,
                    0.034434367577936324]},
@@ -145,7 +145,7 @@ Similarly to step 1, the printout of `pprint(species_input)` is shown below. Not
   'name': 'MO_bulk(B)',
   'phase': 'S',
   'potentialenergy': 0.0,
-  'thermo_model': <class 'Thermochemistry.models.statmech.harmonicthermo.HarmonicThermo'>,
+  'thermo_model': <class 'PyMuTT.models.statmech.harmonicthermo.HarmonicThermo'>,
   'vib_energies': [0.07025434894614345,
                    0.06873635809621279,
                    0.034434367577936324]},
@@ -153,7 +153,7 @@ Similarly to step 1, the printout of `pprint(species_input)` is shown below. Not
   'name': 'V-MO_bulk(S)',
   'phase': 'S',
   'potentialenergy': 7.0,
-  'thermo_model': <class 'Thermochemistry.models.statmech.harmonicthermo.HarmonicThermo'>,
+  'thermo_model': <class 'PyMuTT.models.statmech.harmonicthermo.HarmonicThermo'>,
   'vib_energies': []}]
 ```
 
@@ -164,7 +164,7 @@ Similarly to step 1, the printout of `pprint(species_input)` is shown below. Not
 6. **Write to desired file format.** Here we write to the thermdat format.
 
 ```python
-from Thermochemistry.io_.thermdat import write_thermdat
+from PyMuTT.io_.thermdat import write_thermdat
 
 thermdat_path = './thermdat'
 write_thermdat(nasa_spcies=species, filename=thermdat_path)
@@ -223,4 +223,4 @@ plt.show()
 ```
 
 Note the overlap between the two models.
-![H2 Plot Comparing Empirical Model to Statistical Thermodynamic Model](https://github.com/VlachosGroup/Thermochemistry/blob/master/docs/H2_plot_thermo_model_and_empirical.png)
+![H2 Plot Comparing Empirical Model to Statistical Thermodynamic Model](https://github.com/VlachosGroup/PyMuTT/blob/master/docs/H2_plot_thermo_model_and_empirical.png)
