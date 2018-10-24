@@ -1,1 +1,1 @@
-Welcome to the Thermochemistry wiki!
+Looking for your documentation? Go here: https://vlachosgroup.github.io/pMuTT/
