@@ -1,1 +1,1 @@
-Looking for your documentation? Go here: https://vlachosgroup.github.io/pMuTT/
+Looking for documentation for pMuTT? Go here: https://vlachosgroup.github.io/pMuTT/
